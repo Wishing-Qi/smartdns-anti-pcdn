@@ -67,16 +67,29 @@ def parse_custom_lines(lines: list[str]) -> tuple[set[str], list[str]]:
     return domains, sorted(set(skipped))
 
 
+def dedupe_subdomains(domains: set[str]) -> list[str]:
+    """Drop domains already covered by a shorter parent suffix in the set."""
+    kept: list[str] = []
+    kept_set: set[str] = set()
+    for d in sorted(domains, key=lambda x: (x.count("."), x)):
+        parts = d.split(".")
+        if any(".".join(parts[i:]) in kept_set for i in range(1, len(parts))):
+            continue
+        kept_set.add(d)
+        kept.append(d)
+    return sorted(kept)
+
+
 def render_smartdns_conf(
     upstream_domains: set[str],
     custom_domains: set[str],
     skipped: list[str],
 ) -> str:
-    all_domains = sorted(upstream_domains | custom_domains)
+    all_domains = dedupe_subdomains(upstream_domains | custom_domains)
     out = [
         "# Auto-generated SmartDNS anti-PCDN config (conf.d)",
         f"# Upstream: {UPSTREAM_URL}",
-        f"# Rules: {len(all_domains)} total ({len(upstream_domains)} upstream, {len(custom_domains)} custom)",
+        f"# Rules: {len(all_domains)} total ({len(upstream_domains)} upstream, {len(custom_domains)} custom, suffix-deduplicated)",
     ]
     if skipped:
         out.append("# Skipped rules not expressible as SmartDNS domain suffixes:")
@@ -108,6 +121,7 @@ def run_self_test() -> None:
         "# custom comment",
         "hcdn.video.qq.com  # inline comment",
         "p2p.qq.com",
+        "sub.p2p.qq.com",
         "bad*wildcard.com",
     ]
     u_doms, u_skip = parse_adguard_lines(sample_upstream)
@@ -115,13 +129,14 @@ def run_self_test() -> None:
 
     assert u_doms == {"p2p.qq.com", "mcdn.bilivideo.cn"}, u_doms
     assert len(u_skip) == 4, u_skip
-    assert c_doms == {"hcdn.video.qq.com", "p2p.qq.com"}, c_doms
+    assert c_doms == {"hcdn.video.qq.com", "p2p.qq.com", "sub.p2p.qq.com"}, c_doms
     assert len(c_skip) == 1, c_skip
 
     rendered = render_smartdns_conf(u_doms, c_doms, u_skip + c_skip)
     assert "address /p2p.qq.com/#" in rendered
     assert "address /hcdn.video.qq.com/#" in rendered
     assert "address /mcdn.bilivideo.cn/#" in rendered
+    assert "address /sub.p2p.qq.com/#" not in rendered
     assert rendered.count("address /p2p.qq.com/#") == 1
     assert "example.com" not in [
         ln for ln in rendered.splitlines() if ln.startswith("address ")

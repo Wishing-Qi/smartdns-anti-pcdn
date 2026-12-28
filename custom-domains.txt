@@ -2,6 +2,37 @@
 # SmartDNS 的 address /域名/# 会自动匹配该域名及其所有子域名，无需写通配符 *
 # 修改并提交本文件后，GitHub Actions 会自动重新生成 anti-pcdn.conf
 #
-# 示例（按需取消注释，或添加你在 SmartDNS 日志中发现的新域名）：
-# hcdn.video.qq.com
-# pcdn.biliapi.net
+# 以下为从 ucxn/Ban-PCDN_Anti-P2P 筛选出的高置信度 PCDN 域名
+# 已与 xianhongtao/AdGuard-AntiPCDN-Rules 严格去重（含子域名覆盖去重），
+# 并剔除了原表标注的蓝/黄/红高误伤项及全局 STUN 规则（避免影响 NetBird 打洞）。
+
+# --- 腾讯视频 / 腾讯系 PCDN ---
+hcdn.video.qq.com
+pcdn.video.qq.com
+tpstelemetry.tencent.com
+
+# --- 第三方 PCDN 厂商 ---
+ppio.cloud
+yfp2p.net
+yfcdn.net
+yfcloud.com
+tianwenca.com
+p2cdn.com
+cdnnodedns.cn
+p-cdn.com
+pscdn.co
+
+# --- 爱奇艺 PCDN ---
+pdata.video.qiyi.com
+cachecdn.v.iqiyi.com
+meta-cdn.video.iq.com
+data6.video.iqiyi.com
+
+# --- 快手 / 斗鱼 / 虎牙 / 字节海外 / 酷狗 ---
+p2p.pull.yximgs.com
+p2p-v2.pull.yximgs.com
+p2p.douyucdn.cn
+qn-cdnfile1pcdn.msstatic.com
+livewebbs2pcdn.msstatic.com
+p2p-v.byteoversea.com
+d.kugou.com
