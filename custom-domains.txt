@@ -1,0 +1,7 @@
+# 自定义补充 PCDN 屏蔽域名（每行一个域名，支持 # 注释）
+# SmartDNS 的 address /域名/# 会自动匹配该域名及其所有子域名，无需写通配符 *
+# 修改并提交本文件后，GitHub Actions 会自动重新生成 anti-pcdn.conf
+#
+# 示例（按需取消注释，或添加你在 SmartDNS 日志中发现的新域名）：
+# hcdn.video.qq.com
+# pcdn.biliapi.net
