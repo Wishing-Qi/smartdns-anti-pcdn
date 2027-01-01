@@ -9,6 +9,11 @@
 # --- 腾讯视频 / 腾讯系 PCDN ---
 hcdn.video.qq.com
 pcdn.video.qq.com
+pcdn.qq.com
+pcdn.teg.tencent-cloud.net
+apd-pcdn.teg.tencent-cloud.net
+apd-pcdnwxstat.teg.tencent-cloud.net
+apd-pcdnwxlogin.teg.tencent-cloud.net
 tpstelemetry.tencent.com
 
 # --- 第三方 PCDN 厂商 ---
